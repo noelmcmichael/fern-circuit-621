@@ -44,12 +44,13 @@ steps:
     waitFor:
       - build
 
-  # ── Step 3: Update build cache ───────────────────────────────────────────────
+  # ── Step 3: Update build cache (non-fatal — no-op on first run) ────────────
   - name: "gcr.io/cloud-builders/docker"
     id: push-cache
+    entrypoint: sh
     args:
-      - push
-      - $_IMAGE_BASE:cache
+      - -c
+      - docker push $_IMAGE_BASE:cache || true
     waitFor:
       - push-tag
 
